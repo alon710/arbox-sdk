@@ -1714,11 +1714,14 @@
         ],
         "responses": {
           "200": {
-            "description": "`AttendanceExternalMembersReportResource`\n\n`FutureSessionsReportResource`\n\n`FutureMembershipsReportResource`\n\n`EmployeeAttendanceReportResource`\n\n`RenewalsReportResource`\n\n`TransparentSessionsReportResource`\n\n`TransparentMembershipsReportResource`\n\n`RestrictedMembersReportResource`\n\n`StaffActionsReportResource`\n\n`TransactionsReportResource`\n\n`SignedFormsReportResource`\n\n`RegularsReportResource`\n\n`GroupMembersCoordinatorReportResource`\n\n`HugimBookingReportResource`\n\n`AllClientsReportResource`\n\n`ShiftSummaryReportResource`\n\n`SalesReportResource`\n\n`DebtReportResource`\n\n`ExpiredMembershipsReportResource`\n\n`ActiveMembersReportResource`\n\n`InactiveMembersReportResource`\n\n`ExpiringSessionsReportResource`\n\n`ExpiringMembershipsReportResource`\n\n`LeadsInProcessReportResource`\n\n`MembersPropertiesReportSource`\n\n`MembersOnHoldReportResource`\n\n`BirthdayReportResource`\n\n`TrialClassesReportResource`\n\n`LateCancellationReportResource`\n\n`LostLeadsReportResource`\n\n`AbsenceReportResource`\n\n`ClassesSummaryReportResource`\n\n`ConvertedLeadsReportResource`\n\n`SessionsReportResource`\n\n`CancelledSessionsReportResource`\n\n`ActiveMembershipsReportResource`\n\n`AllLeadsReportResource`\n\n`CanceledMembershipsReportResource`\n\n`BookingCancellationReportResource`\n\n`ExpiredSessionsReportResource`\n\n`EntranceReportResource`",
+            "description": "`LeadsStatisticsReportResource`\n\n`AttendanceExternalMembersReportResource`\n\n`FutureSessionsReportResource`\n\n`FutureMembershipsReportResource`\n\n`EmployeeAttendanceReportResource`\n\n`RenewalsReportResource`\n\n`TransparentSessionsReportResource`\n\n`TransparentMembershipsReportResource`\n\n`RestrictedMembersReportResource`\n\n`StaffActionsReportResource`\n\n`TransactionsReportResource`\n\n`SignedFormsReportResource`\n\n`RegularsReportResource`\n\n`GroupMembersCoordinatorReportResource`\n\n`HugimBookingReportResource`\n\n`AllClientsReportResource`\n\n`ShiftSummaryReportResource`\n\n`SalesReportResource`\n\n`DebtReportResource`\n\n`ExpiredMembershipsReportResource`\n\n`ActiveMembersReportResource`\n\n`InactiveMembersReportResource`\n\n`ExpiringSessionsReportResource`\n\n`ExpiringMembershipsReportResource`\n\n`LeadsInProcessReportResource`\n\n`MembersPropertiesReportSource`\n\n`MembersOnHoldReportResource`\n\n`BirthdayReportResource`\n\n`TrialClassesReportResource`\n\n`LateCancellationReportResource`\n\n`LostLeadsReportResource`\n\n`AbsenceReportResource`\n\n`ClassesSummaryReportResource`\n\n`ConvertedLeadsReportResource`\n\n`SessionsReportResource`\n\n`CancelledSessionsReportResource`\n\n`ActiveMembershipsReportResource`\n\n`AllLeadsReportResource`\n\n`CanceledMembershipsReportResource`\n\n`BookingCancellationReportResource`\n\n`ExpiredSessionsReportResource`\n\n`EntranceReportResource`",
             "content": {
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LeadsStatisticsReportResource"
+                    },
                     {
                       "$ref": "#/components/schemas/AttendanceExternalMembersReportResource"
                     },
@@ -4414,6 +4417,12 @@
                     "string",
                     "null"
                   ]
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -4606,6 +4615,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -4919,6 +4934,12 @@
                 "last_purchase": {
                   "type": "string",
                   "format": "date"
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -5373,6 +5394,12 @@
                   "enum": [
                     0,
                     null
+                  ]
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
                   ]
                 }
               }
@@ -5975,6 +6002,12 @@
                   ]
                 },
                 "lead_owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assigned_staff": {
                   "type": [
                     "string",
                     "null"
@@ -7329,6 +7362,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -8014,6 +8053,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -8371,6 +8416,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -8901,6 +8952,12 @@
                   ]
                 },
                 "lead_owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assigned_staff": {
                   "type": [
                     "string",
                     "null"
@@ -9474,6 +9531,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -9622,6 +9685,18 @@
                   ]
                 },
                 "location_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "user_id": {
                   "type": [
                     "string",
                     "null"
@@ -9901,6 +9976,100 @@
           }
         },
         "title": "LeadsResource"
+      },
+      "LeadsStatisticsReportResource": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "enum": [
+              200,
+              204
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "type": "string"
+                },
+                "source_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "total_leads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "converted_leads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created_and_converted_in_period": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "converted_percentage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lost_leads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "created_and_lost_in_period": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lost_percentage": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "in_process_leads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "booked_leads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lead_bookings_in_period": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "extra": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "title": "LeadsStatisticsReportResource"
       },
       "LocationResource": {
         "type": "object",
@@ -10408,6 +10577,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -11417,7 +11592,8 @@
           "activeHugimReport",
           "hugimRevenueReport",
           "hugimRevenueByReceiptReport",
-          "revenueAnalysisReport"
+          "revenueAnalysisReport",
+          "leadsStatisticsReport"
         ],
         "title": "ReportName"
       },
@@ -11740,6 +11916,12 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -12573,6 +12755,24 @@
                 "custom_field_value": {
                   "type": "array",
                   "items": {}
+                },
+                "assigned_staff": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "first_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "last_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -12763,6 +12963,9 @@
                     "string",
                     "null"
                   ]
+                },
+                "assigned_staff": {
+                  "type": "string"
                 }
               }
             }

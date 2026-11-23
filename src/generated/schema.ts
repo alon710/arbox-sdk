@@ -1001,6 +1001,7 @@ export interface components {
       data?: {
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         debt?: string | null;
         email?: string | null;
         first_name?: string | null;
@@ -1075,6 +1076,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         /** Format: date */
         birthday?: string;
         city?: string | null;
@@ -1113,6 +1115,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         /** Format: date */
         created_at?: string;
         email?: string | null;
@@ -1218,6 +1221,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         /** Format: date */
         birthday?: string;
         email?: string | null;
@@ -1324,6 +1328,7 @@ export interface components {
       data?: {
         active?: string | null;
         age?: string | null;
+        assigned_staff?: string | null;
         cancel_reason?: string | null;
         cancelled_by?: string | null;
         /** Format: date */
@@ -1702,6 +1707,7 @@ export interface components {
     /** DebtReportResource */
     DebtReportResource: {
       data?: {
+        assigned_staff?: string | null;
         /** Format: date */
         created_at?: string;
         custom_field_value?: unknown[];
@@ -1852,6 +1858,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         client_status?: string;
         custom_field_value?: unknown[];
         /** Format: date */
@@ -1926,6 +1933,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         cancel_reason?: string | null;
         cancelled?: string | null;
         count_session?: string | null;
@@ -2073,6 +2081,7 @@ export interface components {
         address?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         city?: string | null;
         country?: string | null;
         /** Format: date */
@@ -2206,6 +2215,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         /** Format: date */
         birthday?: string;
         city?: string | null;
@@ -2250,6 +2260,7 @@ export interface components {
       data?: {
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         /** @enum {integer|null} */
         booking_id?: 0 | null;
         cancelled_by?: string;
@@ -2271,6 +2282,7 @@ export interface components {
         staff_member?: string | null;
         /** Format: date-time */
         start_time?: string;
+        user_id?: string | null;
       }[];
       extra?: unknown[];
       /** @enum {integer} */
@@ -2327,6 +2339,26 @@ export interface components {
         location_name?: string | null;
         phone?: string | null;
         user_id?: string | null;
+      }[];
+      extra?: unknown[];
+      /** @enum {integer} */
+      statusCode?: 200 | 204;
+    };
+    /** LeadsStatisticsReportResource */
+    LeadsStatisticsReportResource: {
+      data?: {
+        booked_leads?: string | null;
+        converted_leads?: string | null;
+        converted_percentage?: string | null;
+        created_and_converted_in_period?: string | null;
+        created_and_lost_in_period?: string | null;
+        in_process_leads?: string | null;
+        lead_bookings_in_period?: string | null;
+        lost_leads?: string | null;
+        lost_percentage?: string | null;
+        month?: string;
+        source_name?: string | null;
+        total_leads?: string | null;
       }[];
       extra?: unknown[];
       /** @enum {integer} */
@@ -2495,6 +2527,7 @@ export interface components {
         age?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         city?: string | null;
         country?: string | null;
         custom_field_value?: unknown[];
@@ -2727,7 +2760,8 @@ export interface components {
       | 'activeHugimReport'
       | 'hugimRevenueReport'
       | 'hugimRevenueByReceiptReport'
-      | 'revenueAnalysisReport';
+      | 'revenueAnalysisReport'
+      | 'leadsStatisticsReport';
     /** RestrictedMembersReportResource */
     RestrictedMembersReportResource: {
       data?: {
@@ -2753,6 +2787,7 @@ export interface components {
       data?: {
         action?: string | null;
         age?: string | null;
+        assigned_staff?: string | null;
         campaign_name?: string | null;
         custom_field_value?: unknown[];
         /** Format: date */
@@ -2940,6 +2975,7 @@ export interface components {
         additional_phone?: string | null;
         allow_email?: string | null;
         allow_sms?: string | null;
+        assigned_staff?: string | null;
         count_session?: string | null;
         /** Format: date */
         created_at?: string;
@@ -2947,7 +2983,9 @@ export interface components {
         department_name?: string | null;
         email?: string | null;
         end_date?: string;
+        first_name?: string | null;
         future_schedules?: string;
+        last_name?: string | null;
         lead_owner?: string | null;
         /** Format: date-time */
         leg?: string;
@@ -2978,6 +3016,7 @@ export interface components {
       data?: {
         additional_phone?: string | null;
         age?: string | null;
+        assigned_staff?: string;
         box_category_group?: string | null;
         check_in?: string;
         class_name?: string | null;
@@ -4208,7 +4247,9 @@ export interface operations {
     requestBody?: never;
     responses: {
       /**
-       * @description `AttendanceExternalMembersReportResource`
+       * @description `LeadsStatisticsReportResource`
+       *
+       *     `AttendanceExternalMembersReportResource`
        *
        *     `FutureSessionsReportResource`
        *
@@ -4296,6 +4337,7 @@ export interface operations {
         };
         content: {
           'application/json':
+            | components['schemas']['LeadsStatisticsReportResource']
             | components['schemas']['AttendanceExternalMembersReportResource']
             | components['schemas']['FutureSessionsReportResource']
             | components['schemas']['FutureMembershipsReportResource']
