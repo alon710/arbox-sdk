@@ -51,6 +51,8 @@ Pull requests are squash-merged, and the PR title becomes the commit message, so
 
 Every merge to `main` runs [semantic-release](https://semantic-release.gitbook.io): it picks the version from the commits, publishes to npm with provenance through npm trusted publishing (no npm token is stored in the repo), tags the commit and writes the GitHub release notes.
 
+If a merge didn't release when it should have (its commit message contained `[skip ci]`, which Dependabot PR bodies can carry over from upstream release notes, or the run failed), run the **Release** workflow by hand from the Actions tab (`gh workflow run release.yml`). It releases whatever is unreleased on the current `main`.
+
 ### First release (one time)
 
 npm trusted publishing can only be configured for a package that already exists, so the first version is published by hand. npm requires two-factor authentication on the publishing account, and provenance can only be generated in CI, so this one publish turns it off:

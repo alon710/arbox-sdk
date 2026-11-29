@@ -3,6 +3,9 @@ name: Release
 on:
   push:
     branches: [main]
+  # Re-runs a release on the current main, e.g. after a push whose commit
+  # message contained "[skip ci]" or a run that failed to push its tag.
+  workflow_dispatch:
 
 permissions:
   contents: read
