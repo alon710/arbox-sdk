@@ -26,6 +26,9 @@
       "name": "Schedule"
     },
     {
+      "name": "Workouts"
+    },
+    {
       "name": "Custom Fields"
     },
     {
@@ -520,6 +523,69 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreatedDocumentResource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/v3/finance/accountCards": {
+      "get": {
+        "operationId": "Get Account Cards",
+        "description": "Receipt cards of the business. Use their id as account_card_id in Create Document payments.",
+        "summary": "Get Account Cards",
+        "tags": [
+          "Finance"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items per page (minimum: 1, maximum: 500)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number (minimum: 1)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
                 }
               }
             }
@@ -1591,6 +1657,14 @@
             }
           },
           {
+            "name": "membership_user_id",
+            "in": "query",
+            "description": "Membership user id",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "description": "Page number (minimum: 1)",
@@ -1698,7 +1772,7 @@
           {
             "name": "type",
             "in": "query",
-            "description": "Type",
+            "description": "bookingStatisticsReport (required): summary_attendance_by_customer, summary_attendance_by_membership. absenceReport: registered, checked_in, chip_entrance.",
             "schema": {
               "type": "string"
             }
@@ -1706,7 +1780,7 @@
           {
             "name": "user_id",
             "in": "query",
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -1714,11 +1788,14 @@
         ],
         "responses": {
           "200": {
-            "description": "`LeadsStatisticsReportResource`\n\n`AttendanceExternalMembersReportResource`\n\n`FutureSessionsReportResource`\n\n`FutureMembershipsReportResource`\n\n`EmployeeAttendanceReportResource`\n\n`RenewalsReportResource`\n\n`TransparentSessionsReportResource`\n\n`TransparentMembershipsReportResource`\n\n`RestrictedMembersReportResource`\n\n`StaffActionsReportResource`\n\n`TransactionsReportResource`\n\n`SignedFormsReportResource`\n\n`RegularsReportResource`\n\n`GroupMembersCoordinatorReportResource`\n\n`HugimBookingReportResource`\n\n`AllClientsReportResource`\n\n`ShiftSummaryReportResource`\n\n`SalesReportResource`\n\n`DebtReportResource`\n\n`ExpiredMembershipsReportResource`\n\n`ActiveMembersReportResource`\n\n`InactiveMembersReportResource`\n\n`ExpiringSessionsReportResource`\n\n`ExpiringMembershipsReportResource`\n\n`LeadsInProcessReportResource`\n\n`MembersPropertiesReportSource`\n\n`MembersOnHoldReportResource`\n\n`BirthdayReportResource`\n\n`TrialClassesReportResource`\n\n`LateCancellationReportResource`\n\n`LostLeadsReportResource`\n\n`AbsenceReportResource`\n\n`ClassesSummaryReportResource`\n\n`ConvertedLeadsReportResource`\n\n`SessionsReportResource`\n\n`CancelledSessionsReportResource`\n\n`ActiveMembershipsReportResource`\n\n`AllLeadsReportResource`\n\n`CanceledMembershipsReportResource`\n\n`BookingCancellationReportResource`\n\n`ExpiredSessionsReportResource`\n\n`EntranceReportResource`",
+            "description": "`AppointmentSummaryByClientReportResource`\n\n`LeadsStatisticsReportResource`\n\n`AttendanceExternalMembersReportResource`\n\n`FutureSessionsReportResource`\n\n`FutureMembershipsReportResource`\n\n`EmployeeAttendanceReportResource`\n\n`RenewalsReportResource`\n\n`TransparentSessionsReportResource`\n\n`TransparentMembershipsReportResource`\n\n`RestrictedMembersReportResource`\n\n`StaffActionsReportResource`\n\n`TransactionsReportResource`\n\n`SignedFormsReportResource`\n\n`RegularsReportResource`\n\n`GroupMembersCoordinatorReportResource`\n\n`HugimBookingReportResource`\n\n`AllClientsReportResource`\n\n`ShiftSummaryReportResource`\n\n`SalesReportResource`\n\n`DebtReportResource`\n\n`ExpiredMembershipsReportResource`\n\n`ActiveMembersReportResource`\n\n`InactiveMembersReportResource`\n\n`ExpiringSessionsReportResource`\n\n`ExpiringMembershipsReportResource`\n\n`LeadsInProcessReportResource`\n\n`MembersPropertiesReportSource`\n\n`MembersOnHoldReportResource`\n\n`BirthdayReportResource`\n\n`TrialClassesReportResource`\n\n`LateCancellationReportResource`\n\n`LostLeadsReportResource`\n\n`AbsenceReportResource`\n\n`ClassesSummaryReportResource`\n\n`ConvertedLeadsReportResource`\n\n`SessionsReportResource`\n\n`CancelledSessionsReportResource`\n\n`ActiveMembershipsReportResource`\n\n`AllLeadsReportResource`\n\n`CanceledMembershipsReportResource`\n\n`BookingCancellationReportResource`\n\n`ExpiredSessionsReportResource`\n\n`EntranceReportResource`",
             "content": {
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppointmentSummaryByClientReportResource"
+                    },
                     {
                       "$ref": "#/components/schemas/LeadsStatisticsReportResource"
                     },
@@ -2294,6 +2371,19 @@
             "name": "waiting_list_count",
             "in": "query",
             "description": "Include waiting list count",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            },
+            "example": "1"
+          },
+          {
+            "name": "waiting_list_details",
+            "in": "query",
+            "description": "Include waiting list details",
             "schema": {
               "type": "string",
               "enum": [
@@ -3005,6 +3095,47 @@
         }
       }
     },
+    "/v3/tasks/{task_id}": {
+      "delete": {
+        "operationId": "Delete Task",
+        "tags": [
+          "Tasks"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
     "/v3/users/memberships/cancel": {
       "post": {
         "operationId": "Cancel user membership",
@@ -3276,7 +3407,7 @@
             "name": "user_id",
             "in": "query",
             "required": true,
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -3322,6 +3453,18 @@
                 "0",
                 "1",
                 "2"
+              ]
+            }
+          },
+          {
+            "name": "has_sku",
+            "in": "query",
+            "description": "Has sku",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
               ]
             }
           },
@@ -3386,9 +3529,25 @@
             }
           },
           {
+            "name": "updated_from",
+            "in": "query",
+            "description": "Updated from",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updated_to",
+            "in": "query",
+            "description": "Updated to",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "user_id",
             "in": "query",
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -3722,7 +3881,7 @@
             "name": "user_id",
             "in": "query",
             "required": true,
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -3939,7 +4098,7 @@
             "name": "user_id",
             "in": "query",
             "required": true,
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -3989,7 +4148,7 @@
             "name": "user_id",
             "in": "query",
             "required": true,
-            "description": "User id",
+            "description": "Member ID in this business. Not the users_id / user_fk sent in webhooks",
             "schema": {
               "type": "integer"
             }
@@ -4269,6 +4428,222 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/v3/workouts/publish": {
+      "post": {
+        "operationId": "Publish Workout",
+        "tags": [
+          "Workouts"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishWorkoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/v3/workouts/sections": {
+      "get": {
+        "operationId": "Get Workout Sections",
+        "tags": [
+          "Workouts"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items per page (minimum: 1, maximum: 500)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number (minimum: 1)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/v3/workouts/types": {
+      "get": {
+        "operationId": "Get Workout Types",
+        "tags": [
+          "Workouts"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items per page (minimum: 1, maximum: 500)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number (minimum: 1)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`PublicApiV3Resource`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiV3Resource"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          }
+        }
+      }
+    },
+    "/v3/workouts/skills": {
+      "get": {
+        "operationId": "Get Workout Skills",
+        "tags": [
+          "Workouts"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items per page (minimum: 1, maximum: 500)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number (minimum: 1)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
             }
           }
         ],
@@ -5119,6 +5494,146 @@
         },
         "title": "App.Http.Resources.PublicApiV3.Invoice.SalesReportResource"
       },
+      "AppointmentSummaryByClientReportResource": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "enum": [
+              200,
+              204
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schedule_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "enum": [
+                    0,
+                    null
+                  ]
+                },
+                "schedule_user_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "day_of_week": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "start_time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end_time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "session_length": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "space": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "staff_member": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "box_category_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "box_category_group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": "string"
+                },
+                "sale_price": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "discount": {
+                  "type": "string"
+                },
+                "membership_type_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "debt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "check_in": {
+                  "type": "string"
+                },
+                "confirmed_arrival": {
+                  "type": "string"
+                },
+                "cancellation_time": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "cancelled_by": {
+                  "type": "string"
+                },
+                "schedule_location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "custom_field_value": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "extra": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "title": "AppointmentSummaryByClientReportResource"
+      },
       "AttachMembershipDocumentRequest": {
         "type": "object",
         "properties": {
@@ -5450,7 +5965,8 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "description": "Required unless book_without_membership is true."
           }
         },
         "required": [
@@ -6730,7 +7246,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Reference / asmachta number. Required for bank_transfer. Optional for bit and paybox.",
+                  "description": "Reference / asmachta number. Required for bank_transfer. Optional for bit, paybox and account_card.",
                   "maxLength": 64
                 },
                 "voucher_type_id": {
@@ -6749,6 +7265,14 @@
                   "description": "Voucher number. Required when transaction_type is voucher.",
                   "pattern": "^\\d+$",
                   "maxLength": 20
+                },
+                "account_card_id": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Receipt card ID (from GET finance/accountCards). Required when transaction_type is account_card.",
+                  "minimum": 1
                 },
                 "bank_number": {
                   "type": [
@@ -8598,7 +9122,8 @@
           "bit",
           "deduction",
           "bank_transfer",
-          "voucher"
+          "voucher",
+          "account_card"
         ],
         "title": "FinanceTransactionType"
       },
@@ -11203,6 +11728,117 @@
         },
         "title": "PublicApiV3Resource"
       },
+      "PublishWorkoutRequest": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "box_category_id": {
+            "type": "integer"
+          },
+          "workouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "section_id": {
+                  "type": "integer",
+                  "description": "From GET /workouts/sections."
+                },
+                "workout_type_id": {
+                  "type": "integer",
+                  "description": "From GET /workouts/types."
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "comment": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "total_time": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "skills": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "skill_id": {
+                        "type": "integer",
+                        "description": "From GET /workouts/skills."
+                      },
+                      "skill_reps": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "skill_weight_male_rx": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "skill_weight_female_rx": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "skill_weight_percentage": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "rounds": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "skill_id"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "section_id",
+                "workout_type_id"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "date",
+          "box_category_id",
+          "workouts"
+        ],
+        "title": "PublishWorkoutRequest"
+      },
       "ReceiptReportResource": {
         "type": "object",
         "properties": {
@@ -11593,7 +12229,8 @@
           "hugimRevenueReport",
           "hugimRevenueByReceiptReport",
           "revenueAnalysisReport",
-          "leadsStatisticsReport"
+          "leadsStatisticsReport",
+          "appointmentSummaryByClientReport"
         ],
         "title": "ReportName"
       },
@@ -12031,6 +12668,12 @@
                   ]
                 },
                 "registration_count": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "registration_details": {
                   "type": [
                     "string",
                     "null"

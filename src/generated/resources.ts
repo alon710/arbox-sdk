@@ -767,6 +767,16 @@ export class TasksResource {
     params: T.TasksCompleteParams,
     options?: RequestOptions,
   ): Promise<T.TasksCompleteResponse> => this.#transport.call('tasks.complete', params, options);
+
+  /**
+   * **Delete Task**
+   *
+   * `DELETE /v3/tasks/{task_id}`. Writes to Arbox.
+   *
+   * Required: `task_id`.
+   */
+  readonly delete = (params: T.TasksDeleteParams, options?: RequestOptions): Promise<T.TasksDeleteResponse> =>
+    this.#transport.call('tasks.delete', params, options);
 }
 
 /** Messages to users and message templates. */
@@ -976,6 +986,75 @@ export class FinanceResource {
     options?: RequestOptions,
   ): Promise<T.FinanceCreateDocumentResponse> =>
     this.#transport.call('finance.createDocument', params, options);
+
+  /**
+   * **Get Account Cards**. Receipt cards of the business. Use their id as account_card_id in Create Document payments.
+   *
+   * `GET /v3/finance/accountCards`
+   *
+   * Paginated with `page` and `limit`; iterate every item with `arbox.paginate()`.
+   */
+  readonly accountCards = (
+    params?: T.FinanceAccountCardsParams,
+    options?: RequestOptions,
+  ): Promise<T.FinanceAccountCardsResponse> => this.#transport.call('finance.accountCards', params, options);
+}
+
+/** Workouts: publish one, and the sections, types and skills they are built from. */
+export class WorkoutsResource {
+  readonly #transport: Transport;
+
+  constructor(transport: Transport) {
+    this.#transport = transport;
+  }
+
+  /**
+   * **Publish Workout**
+   *
+   * `POST /v3/workouts/publish`. Writes to Arbox.
+   *
+   * Required: `date`, `box_category_id`, `workouts`.
+   */
+  readonly publish = (
+    params: T.WorkoutsPublishParams,
+    options?: RequestOptions,
+  ): Promise<T.WorkoutsPublishResponse> => this.#transport.call('workouts.publish', params, options);
+
+  /**
+   * **Get Workout Sections**
+   *
+   * `GET /v3/workouts/sections`
+   *
+   * Paginated with `page` and `limit`; iterate every item with `arbox.paginate()`.
+   */
+  readonly sections = (
+    params?: T.WorkoutsSectionsParams,
+    options?: RequestOptions,
+  ): Promise<T.WorkoutsSectionsResponse> => this.#transport.call('workouts.sections', params, options);
+
+  /**
+   * **Get Workout Types**
+   *
+   * `GET /v3/workouts/types`
+   *
+   * Paginated with `page` and `limit`; iterate every item with `arbox.paginate()`.
+   */
+  readonly types = (
+    params?: T.WorkoutsTypesParams,
+    options?: RequestOptions,
+  ): Promise<T.WorkoutsTypesResponse> => this.#transport.call('workouts.types', params, options);
+
+  /**
+   * **Get Workout Skills**
+   *
+   * `GET /v3/workouts/skills`
+   *
+   * Paginated with `page` and `limit`; iterate every item with `arbox.paginate()`.
+   */
+  readonly skills = (
+    params?: T.WorkoutsSkillsParams,
+    options?: RequestOptions,
+  ): Promise<T.WorkoutsSkillsResponse> => this.#transport.call('workouts.skills', params, options);
 }
 
 export abstract class ArboxResources {
@@ -1005,6 +1084,8 @@ export abstract class ArboxResources {
   readonly reports: ReportsResource;
   /** Finance reports and documents. */
   readonly finance: FinanceResource;
+  /** Workouts: publish one, and the sections, types and skills they are built from. */
+  readonly workouts: WorkoutsResource;
 
   protected constructor(transport: Transport) {
     this.schedule = new ScheduleResource(transport);
@@ -1020,5 +1101,6 @@ export abstract class ArboxResources {
     this.digitalForms = new DigitalFormsResource(transport);
     this.reports = new ReportsResource(transport);
     this.finance = new FinanceResource(transport);
+    this.workouts = new WorkoutsResource(transport);
   }
 }

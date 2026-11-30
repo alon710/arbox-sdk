@@ -71,6 +71,7 @@ export const resources = {
     create: 'POST /v3/tasks',
     types: 'GET /v3/tasks/types',
     complete: 'POST /v3/tasks/markAsCompleted/{task_id}',
+    delete: 'DELETE /v3/tasks/{task_id}',
   },
   messages: {
     send: 'POST /v3/message',
@@ -96,6 +97,13 @@ export const resources = {
     sales: 'GET /v3/finance/reports/sales',
     failedTransactions: 'GET /v3/finance/reports/failedTransactions',
     createDocument: 'POST /v3/finance/documents',
+    accountCards: 'GET /v3/finance/accountCards',
+  },
+  workouts: {
+    publish: 'POST /v3/workouts/publish',
+    sections: 'GET /v3/workouts/sections',
+    types: 'GET /v3/workouts/types',
+    skills: 'GET /v3/workouts/skills',
   },
 } as const satisfies Record<string, Record<string, string>>;
 
@@ -113,4 +121,5 @@ export const resourceDocs: Record<keyof typeof resources, string> = {
   digitalForms: 'Digital forms and signing links.',
   reports: 'Built-in Arbox reports, by report name.',
   finance: 'Finance reports and documents.',
+  workouts: 'Workouts: publish one, and the sections, types and skills they are built from.',
 };

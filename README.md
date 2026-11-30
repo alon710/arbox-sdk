@@ -243,7 +243,7 @@ type Lead = components['schemas']['LeadsResource'];
 
 <!-- api:start -->
 
-72 methods, generated from the official OpenAPI document.
+78 methods, generated from the official OpenAPI document.
 
 <details>
 <summary><code>arbox.schedule</code>: Classes and sessions: the schedule, bookings, check-ins, waiting lists and trial classes.</summary>
@@ -357,6 +357,7 @@ type Lead = components['schemas']['LeadsResource'];
 | `tasks.create()`   | `POST /v3/tasks`                           | Create New Task        |
 | `tasks.types()`    | `GET /v3/tasks/types`                      | Get Task Types         |
 | `tasks.complete()` | `POST /v3/tasks/markAsCompleted/{task_id}` | Mark Task as Completed |
+| `tasks.delete()`   | `DELETE /v3/tasks/{task_id}`               | Delete Task            |
 
 </details>
 
@@ -418,6 +419,19 @@ type Lead = components['schemas']['LeadsResource'];
 | `finance.sales()`              | `GET /v3/finance/reports/sales`              | Get Sales By Invoice Report |
 | `finance.failedTransactions()` | `GET /v3/finance/reports/failedTransactions` | Get Failed Transactions     |
 | `finance.createDocument()`     | `POST /v3/finance/documents`                 | Create Document             |
+| `finance.accountCards()`       | `GET /v3/finance/accountCards`               | Get Account Cards           |
+
+</details>
+
+<details>
+<summary><code>arbox.workouts</code>: Workouts: publish one, and the sections, types and skills they are built from.</summary>
+
+| Method                | Endpoint                    | Arbox name           |
+| --------------------- | --------------------------- | -------------------- |
+| `workouts.publish()`  | `POST /v3/workouts/publish` | Publish Workout      |
+| `workouts.sections()` | `GET /v3/workouts/sections` | Get Workout Sections |
+| `workouts.types()`    | `GET /v3/workouts/types`    | Get Workout Types    |
+| `workouts.skills()`   | `GET /v3/workouts/skills`   | Get Workout Skills   |
 
 </details>
 

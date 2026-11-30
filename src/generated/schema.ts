@@ -48,6 +48,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v3/finance/accountCards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Account Cards
+     * @description Receipt cards of the business. Use their id as account_card_id in Create Document payments.
+     */
+    get: operations['Get Account Cards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v3/finance/documents': {
     parameters: {
       query?: never;
@@ -624,6 +644,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v3/tasks/{task_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['Delete Task'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v3/tasks/markAsCompleted/{task_id}': {
     parameters: {
       query?: never;
@@ -992,6 +1028,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v3/workouts/publish': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Publish Workout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v3/workouts/sections': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Get Workout Sections'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v3/workouts/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Get Workout Skills'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v3/workouts/types': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Get Workout Types'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1174,6 +1274,43 @@ export interface components {
       /** @enum {integer} */
       statusCode?: 200 | 204;
     };
+    /** AppointmentSummaryByClientReportResource */
+    AppointmentSummaryByClientReportResource: {
+      data?: {
+        box_category_group?: string | null;
+        box_category_name?: string | null;
+        /** Format: date-time */
+        cancellation_time?: string;
+        cancelled_by?: string;
+        check_in?: string;
+        confirmed_arrival?: string;
+        custom_field_value?: unknown[];
+        /** Format: date */
+        date?: string;
+        /** Format: date-time */
+        day_of_week?: string;
+        debt?: string | null;
+        discount?: string;
+        /** Format: date-time */
+        end_time?: string;
+        membership_type_name?: string | null;
+        price?: string;
+        sale_price?: string | null;
+        /** @enum {integer|null} */
+        schedule_id?: 0 | null;
+        schedule_location?: string | null;
+        schedule_user_id?: string | null;
+        session_length?: string | null;
+        space?: string | null;
+        staff_member?: string | null;
+        /** Format: date-time */
+        start_time?: string;
+        status?: string | null;
+      }[];
+      extra?: unknown[];
+      /** @enum {integer} */
+      statusCode?: 200 | 204;
+    };
     /** AttachMembershipDocumentRequest */
     AttachMembershipDocumentRequest: {
       /** @description Commitment document to attach, as returned by the signed forms report. */
@@ -1284,6 +1421,7 @@ export interface components {
     /** BookSessionRequest */
     BookSessionRequest: {
       book_without_membership?: boolean | null;
+      /** @description Required unless book_without_membership is true. */
       membership_user_id?: number | null;
       schedule_id: number;
       user_id: number;
@@ -1560,6 +1698,8 @@ export interface components {
       /** @description Required for tax_invoice_receipt, receipt, and payment_receipt. Each object is one payment line. */
       payments?:
         | {
+            /** @description Receipt card ID (from GET finance/accountCards). Required when transaction_type is account_card. */
+            account_card_id?: number | null;
             /** @description Bank account number. Required when transaction_type is check or bank_transfer. */
             account_number?: string | null;
             /** @description Payment amount. Required for all payment types. */
@@ -1581,7 +1721,7 @@ export interface components {
             /** @description Number of card installments. Required when transaction_type is card. */
             num_of_payments?: number | null;
             payment_type?: components['schemas']['FinanceCardPaymentType'] | null;
-            /** @description Reference / asmachta number. Required for bank_transfer. Optional for bit and paybox. */
+            /** @description Reference / asmachta number. Required for bank_transfer. Optional for bit, paybox and account_card. */
             reference_number?: string | null;
             /** @description Payment method. */
             transaction_type: components['schemas']['FinanceTransactionType'];
@@ -2039,7 +2179,8 @@ export interface components {
       | 'bit'
       | 'deduction'
       | 'bank_transfer'
-      | 'voucher';
+      | 'voucher'
+      | 'account_card';
     /** FutureMembershipsReportResource */
     FutureMembershipsReportResource: {
       data?: {
@@ -2630,6 +2771,32 @@ export interface components {
       /** @enum {integer} */
       statusCode?: 200 | 204;
     };
+    /** PublishWorkoutRequest */
+    PublishWorkoutRequest: {
+      box_category_id: number;
+      /** Format: date */
+      date: string;
+      workouts: {
+        comment?: string | null;
+        /** @description From GET /workouts/sections. */
+        section_id: number;
+        skills?:
+          | {
+              rounds?: number | null;
+              /** @description From GET /workouts/skills. */
+              skill_id: number;
+              skill_reps?: number | null;
+              skill_weight_female_rx?: number | null;
+              skill_weight_male_rx?: number | null;
+              skill_weight_percentage?: number | null;
+            }[]
+          | null;
+        title?: string | null;
+        total_time?: number | null;
+        /** @description From GET /workouts/types. */
+        workout_type_id: number;
+      }[];
+    };
     /** ReceiptReportResource */
     ReceiptReportResource: {
       data?: unknown[];
@@ -2761,7 +2928,8 @@ export interface components {
       | 'hugimRevenueReport'
       | 'hugimRevenueByReceiptReport'
       | 'revenueAnalysisReport'
-      | 'leadsStatisticsReport';
+      | 'leadsStatisticsReport'
+      | 'appointmentSummaryByClientReport';
     /** RestrictedMembersReportResource */
     RestrictedMembersReportResource: {
       data?: {
@@ -2852,6 +3020,7 @@ export interface components {
         location_name?: string | null;
         max_participants?: string | null;
         registration_count?: string | null;
+        registration_details?: string | null;
         schedule_id?: string | null;
         second_staff_member?: string | null;
         session_name?: string | null;
@@ -3551,6 +3720,36 @@ export interface operations {
       422: components['responses']['ValidationException'];
     };
   };
+  'Get Account Cards': {
+    parameters: {
+      query?: {
+        /** @description Number of items per page (minimum: 1, maximum: 500) */
+        limit?: number;
+        /** @description Location ID */
+        location_id?: number;
+        /** @description Page number (minimum: 1) */
+        page?: number;
+        /** @description Sort order */
+        sort?: 'asc' | 'desc';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
   'Create Document': {
     parameters: {
       query?: never;
@@ -4205,6 +4404,8 @@ export interface operations {
         lost_reason_id?: number;
         /** @description Membership type id */
         membership_type_id?: number;
+        /** @description Membership user id */
+        membership_user_id?: number;
         /** @description Page number (minimum: 1) */
         page?: number;
         /** @description ReportName */
@@ -4232,9 +4433,9 @@ export interface operations {
         success?: '0' | '1';
         /** @description ToDate */
         toDate?: string;
-        /** @description Type */
+        /** @description bookingStatisticsReport (required): summary_attendance_by_customer, summary_attendance_by_membership. absenceReport: registered, checked_in, chip_entrance. */
         type?: string;
-        /** @description User id */
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id?: number;
       };
       header?: never;
@@ -4247,7 +4448,9 @@ export interface operations {
     requestBody?: never;
     responses: {
       /**
-       * @description `LeadsStatisticsReportResource`
+       * @description `AppointmentSummaryByClientReportResource`
+       *
+       *     `LeadsStatisticsReportResource`
        *
        *     `AttendanceExternalMembersReportResource`
        *
@@ -4337,6 +4540,7 @@ export interface operations {
         };
         content: {
           'application/json':
+            | components['schemas']['AppointmentSummaryByClientReportResource']
             | components['schemas']['LeadsStatisticsReportResource']
             | components['schemas']['AttendanceExternalMembersReportResource']
             | components['schemas']['FutureSessionsReportResource']
@@ -4431,6 +4635,11 @@ export interface operations {
          * @example 1
          */
         waiting_list_count?: '0' | '1';
+        /**
+         * @description Include waiting list details
+         * @example 1
+         */
+        waiting_list_details?: '0' | '1';
       };
       header?: never;
       path?: never;
@@ -5002,6 +5211,31 @@ export interface operations {
       422: components['responses']['ValidationException'];
     };
   };
+  'Delete Task': {
+    parameters: {
+      query: {
+        task_id: number;
+      };
+      header?: never;
+      path: {
+        task_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
   'Mark Task as Completed': {
     parameters: {
       query?: never;
@@ -5299,6 +5533,8 @@ export interface operations {
       query?: {
         /** @description Filter by active status */
         active?: '0' | '1' | '2';
+        /** @description Has sku */
+        has_sku?: '0' | '1';
         /** @description Number of items per page (minimum: 1, maximum: 500) */
         limit?: number;
         /** @description Location ID */
@@ -5313,7 +5549,11 @@ export interface operations {
         sort?: 'asc' | 'desc';
         /** @description Type */
         type?: string;
-        /** @description User id */
+        /** @description Updated from */
+        updated_from?: string;
+        /** @description Updated to */
+        updated_to?: string;
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id?: number;
       };
       header?: never;
@@ -5354,7 +5594,7 @@ export interface operations {
         sessions_left?: number;
         /** @description Start date */
         start_date?: string;
-        /** @description User id */
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id: number;
       };
       header?: never;
@@ -5541,7 +5781,7 @@ export interface operations {
         sort?: 'asc' | 'desc';
         /** @description End date (format: Y-m-d) */
         to_date?: string;
-        /** @description User id */
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id: number;
       };
       header?: never;
@@ -5617,7 +5857,7 @@ export interface operations {
         membership_user_id?: number;
         /** @description Status */
         status?: string;
-        /** @description User id */
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id: number;
       };
       header?: never;
@@ -5708,7 +5948,7 @@ export interface operations {
         page?: number;
         /** @description Sort order */
         sort?: 'asc' | 'desc';
-        /** @description User id */
+        /** @description Member ID in this business. Not the users_id / user_fk sent in webhooks */
         user_id: number;
       };
       header?: never;
@@ -5769,6 +6009,121 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['UsersResource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
+  'Publish Workout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PublishWorkoutRequest'];
+      };
+    };
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
+  'Get Workout Sections': {
+    parameters: {
+      query?: {
+        /** @description Number of items per page (minimum: 1, maximum: 500) */
+        limit?: number;
+        /** @description Location ID */
+        location_id?: number;
+        /** @description Page number (minimum: 1) */
+        page?: number;
+        /** @description Sort order */
+        sort?: 'asc' | 'desc';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
+  'Get Workout Skills': {
+    parameters: {
+      query?: {
+        /** @description Number of items per page (minimum: 1, maximum: 500) */
+        limit?: number;
+        /** @description Location ID */
+        location_id?: number;
+        /** @description Page number (minimum: 1) */
+        page?: number;
+        /** @description Sort order */
+        sort?: 'asc' | 'desc';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
+        };
+      };
+      422: components['responses']['ValidationException'];
+    };
+  };
+  'Get Workout Types': {
+    parameters: {
+      query?: {
+        /** @description Number of items per page (minimum: 1, maximum: 500) */
+        limit?: number;
+        /** @description Location ID */
+        location_id?: number;
+        /** @description Page number (minimum: 1) */
+        page?: number;
+        /** @description Sort order */
+        sort?: 'asc' | 'desc';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description `PublicApiV3Resource` */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicApiV3Resource'];
         };
       };
       422: components['responses']['ValidationException'];

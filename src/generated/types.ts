@@ -380,6 +380,12 @@ export type TasksCompleteParams = paths['/v3/tasks/markAsCompleted/{task_id}']['
 /** Response of `arbox.tasks.complete()` (POST /v3/tasks/markAsCompleted/{task_id}). */
 export type TasksCompleteResponse =
   paths['/v3/tasks/markAsCompleted/{task_id}']['post']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.tasks.delete()` (DELETE /v3/tasks/{task_id}). */
+export type TasksDeleteParams = paths['/v3/tasks/{task_id}']['delete']['parameters']['path'] &
+  NonNullable<paths['/v3/tasks/{task_id}']['delete']['parameters']['query']>;
+/** Response of `arbox.tasks.delete()` (DELETE /v3/tasks/{task_id}). */
+export type TasksDeleteResponse =
+  paths['/v3/tasks/{task_id}']['delete']['responses'][200]['content']['application/json'];
 /** Parameters for `arbox.messages.send()` (POST /v3/message). */
 export type MessagesSendParams = NonNullable<
   paths['/v3/message']['post']['requestBody']
@@ -464,6 +470,37 @@ export type FinanceCreateDocumentParams = NonNullable<
 /** Response of `arbox.finance.createDocument()` (POST /v3/finance/documents). */
 export type FinanceCreateDocumentResponse =
   paths['/v3/finance/documents']['post']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.finance.accountCards()` (GET /v3/finance/accountCards). */
+export type FinanceAccountCardsParams = NonNullable<
+  paths['/v3/finance/accountCards']['get']['parameters']['query']
+>;
+/** Response of `arbox.finance.accountCards()` (GET /v3/finance/accountCards). */
+export type FinanceAccountCardsResponse =
+  paths['/v3/finance/accountCards']['get']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.workouts.publish()` (POST /v3/workouts/publish). */
+export type WorkoutsPublishParams = NonNullable<
+  paths['/v3/workouts/publish']['post']['requestBody']
+>['content']['application/json'];
+/** Response of `arbox.workouts.publish()` (POST /v3/workouts/publish). */
+export type WorkoutsPublishResponse =
+  paths['/v3/workouts/publish']['post']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.workouts.sections()` (GET /v3/workouts/sections). */
+export type WorkoutsSectionsParams = NonNullable<
+  paths['/v3/workouts/sections']['get']['parameters']['query']
+>;
+/** Response of `arbox.workouts.sections()` (GET /v3/workouts/sections). */
+export type WorkoutsSectionsResponse =
+  paths['/v3/workouts/sections']['get']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.workouts.types()` (GET /v3/workouts/types). */
+export type WorkoutsTypesParams = NonNullable<paths['/v3/workouts/types']['get']['parameters']['query']>;
+/** Response of `arbox.workouts.types()` (GET /v3/workouts/types). */
+export type WorkoutsTypesResponse =
+  paths['/v3/workouts/types']['get']['responses'][200]['content']['application/json'];
+/** Parameters for `arbox.workouts.skills()` (GET /v3/workouts/skills). */
+export type WorkoutsSkillsParams = NonNullable<paths['/v3/workouts/skills']['get']['parameters']['query']>;
+/** Response of `arbox.workouts.skills()` (GET /v3/workouts/skills). */
+export type WorkoutsSkillsResponse =
+  paths['/v3/workouts/skills']['get']['responses'][200]['content']['application/json'];
 
 export interface OperationTypes {
   'schedule.list': { params: ScheduleListParams; response: ScheduleListResponse };
@@ -555,6 +592,7 @@ export interface OperationTypes {
   'tasks.create': { params: TasksCreateParams; response: TasksCreateResponse };
   'tasks.types': { params: TasksTypesParams; response: TasksTypesResponse };
   'tasks.complete': { params: TasksCompleteParams; response: TasksCompleteResponse };
+  'tasks.delete': { params: TasksDeleteParams; response: TasksDeleteResponse };
   'messages.send': { params: MessagesSendParams; response: MessagesSendResponse };
   'messages.templates': { params: MessagesTemplatesParams; response: MessagesTemplatesResponse };
   'locations.list': { params: LocationsListParams; response: LocationsListResponse };
@@ -574,4 +612,9 @@ export interface OperationTypes {
     response: FinanceFailedTransactionsResponse;
   };
   'finance.createDocument': { params: FinanceCreateDocumentParams; response: FinanceCreateDocumentResponse };
+  'finance.accountCards': { params: FinanceAccountCardsParams; response: FinanceAccountCardsResponse };
+  'workouts.publish': { params: WorkoutsPublishParams; response: WorkoutsPublishResponse };
+  'workouts.sections': { params: WorkoutsSectionsParams; response: WorkoutsSectionsResponse };
+  'workouts.types': { params: WorkoutsTypesParams; response: WorkoutsTypesResponse };
+  'workouts.skills': { params: WorkoutsSkillsParams; response: WorkoutsSkillsResponse };
 }
